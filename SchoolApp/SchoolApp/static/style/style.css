@@ -1,0 +1,30 @@
+/* Black & White theme overrides */
+:root{
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: #444444;
+  --accent: #000000;
+  --muted-bg: #f8f9fa;
+}
+body{
+  background: var(--bg);
+  color: var(--text);
+}
+a{ color: var(--text); }
+.navbar, .bg-light{ background: #ffffff !important; border-bottom: 1px solid #e9e9e9; }
+.navbar .nav-link{ color: var(--text) !important; }
+.btn-primary{ background: #000; border-color: #000; }
+.btn-outline-secondary{ color: #000; border-color: #000; }
+.card{ border-color: #ddd; background: #fff; color: #000; }
+.badge{ background: #000; color: #fff; }
+.footer, footer{ background: #fff; color: #000; }
+.text-muted{ color: var(--muted) !important; }
+.h1, h1{ color: #000; }
+/* Forms and inputs */
+.form-control{ border-color: #ccc; background:#fff; color:#000; }
+/* Make images desaturated slightly */
+.card-img-top{ filter: grayscale(100%); }
+/* Simple responsive tweaks */
+@media (prefers-color-scheme: light){
+  /* keep B/W theme */
+}

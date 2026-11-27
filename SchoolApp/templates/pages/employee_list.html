@@ -1,0 +1,43 @@
+{% extends 'blocks/base.html' %}
+{% block PageName %}Employees{% endblock PageName %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Employees</h1>
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back to Dashboard</a>
+</div>
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Gender</th>
+                    <th>Email</th>
+                    <th>Job</th>
+                    <th>Department</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.emp_id }}</td>
+                    <td>{{ employee.f_name }}</td>
+                    <td>{{ employee.l_name }}</td>
+                    <td>{{ employee.emp_gendr }}</td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.job }}</td>
+                    <td>{{ employee.department }}</td>
+
+                    <td class="text-end"><a href="{% url 'employee-detail' employee.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye me-1"></i>View</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center py-5"><i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i><h5 class="mb-1">No records found</h5><p class="text-muted mb-0">There is no data available in this table yet.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock body %}

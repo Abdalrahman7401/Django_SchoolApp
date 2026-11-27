@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'style/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <title>{% block PageName %}SchoolApp{% endblock PageName %}</title>
+    <style>
+        html, body { height: 100%; }
+        body { background-color: #f8f9fa; }
+        .app-wrapper { display: flex; min-height: calc(100vh - 0px); }
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background-color: #212529;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .content { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
+        .content-main { flex-grow: 1; padding: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        {% include 'blocks/navbar.html' %}
+
+        <div class="content">
+            <main class="content-main" role="main">
+                {% block body %}
+                {% endblock body %}
+            </main>
+        </div>
+    </div>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends 'blocks/base.html' %}
+{% block PageName %}Students Details{% endblock PageName %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">{{ student.f_name }} {{ student.l_name }}</h1>
+    <a href="{% url 'students-list' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back to List</a>
+</div>
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-light fw-bold">Students #{{ student.pk }}</div>
+    <div class="card-body">
+        <table class="table table-striped mb-0">
+            <tbody>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">Student ID</th>
+                    <td>{{ student.students_id }}</td>
+                </tr>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">First Name</th>
+                    <td>{{ student.f_name }}</td>
+                </tr>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">Last Name</th>
+                    <td>{{ student.l_name }}</td>
+                </tr>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">Gender</th>
+                    <td>{{ student.stu_gendr }}</td>
+                </tr>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">Date of Birth</th>
+                    <td>{{ student.date_of_birth }}</td>
+                </tr>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">National ID</th>
+                    <td>{{ student.national_id }}</td>
+                </tr>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">Parent</th>
+                    <td>{{ student.parents_parent }}</td>
+                </tr>
+                <tr>
+                    <th class="text-nowrap" style="width: 30%;">Class</th>
+                    <td>{{ student.class_field }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock body %}

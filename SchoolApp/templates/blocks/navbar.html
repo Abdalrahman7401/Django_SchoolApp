@@ -1,0 +1,33 @@
+{% load static %}
+<nav class="sidebar d-flex flex-column">
+    <div class="p-3 text-white-50 small text-uppercase border-bottom border-secondary">
+        SchoolApp
+    </div>
+
+    <ul class="nav nav-pills flex-column px-2 py-2 flex-grow-1">
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.view_name == 'dashboard' %}active{% endif %}"
+               href="{% url 'dashboard' %}">
+                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if 'student' in request.resolver_match.view_name %}active{% endif %}"
+               href="{% url 'students-list' %}">
+                <i class="bi bi-people me-2"></i>Students
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if 'employee' in request.resolver_match.view_name %}active{% endif %}"
+               href="{% url 'employees-list' %}">
+                <i class="bi bi-person-badge me-2"></i>Employees
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if 'classes-list' == request.resolver_match.view_name or 'class-detail' == request.resolver_match.view_name %}active{% endif %}"
+               href="{% url 'classes-list' %}">
+                <i class="bi bi-door-open me-2"></i>Classes
+            </a>
+        </li>
+    </ul>
+</nav>
